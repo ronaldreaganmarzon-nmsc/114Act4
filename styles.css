@@ -38,6 +38,11 @@ header img {
     font-weight: 700;
 }
 
+.movies-row {
+    display: flex;
+    flex-wrap: wrap;
+}
+
 /* Movie Card Styles */
 .movie-card {
     border: none;
@@ -53,8 +58,16 @@ header img {
     padding: 15px;
 }
 
+/* Force 3 movies per row at >=992px */
+@media (min-width: 992px) {
+    .movies-row > [class*='col-lg-'] {
+        flex: 0 0 33.333333% !important;
+        max-width: 33.333333% !important;
+    }
+}
+
 .movie-card img {
-    height: 380px;
+    height: 300px;
     object-fit: cover;
     transition: transform 0.3s ease;
 }
